@@ -127,7 +127,7 @@ mod test_envelope_file {
                 "Assert deserialize unequal {} for {} and {}",
                 item.name,
                 envelope_file.payload(),
-                &item.payload
+                item.payload
             );
             assert_eq!(
                 envelope_file.payload_type(),
@@ -135,7 +135,7 @@ mod test_envelope_file {
                 "Assert deserialize unequal {} for {} and {}",
                 item.name,
                 envelope_file.payload_type(),
-                &item.payload_type,
+                item.payload_type,
             );
             assert_eq!(
                 envelope_file.signatures(),
@@ -143,7 +143,7 @@ mod test_envelope_file {
                 "Assert deserialize unequal {} for {:?} and {:?}",
                 item.name,
                 envelope_file.signatures(),
-                &item.signatures,
+                item.signatures,
             );
         }
     }

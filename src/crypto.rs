@@ -208,10 +208,27 @@ fn calculate_key_id(
 pub struct KeyId(String);
 
 impl KeyId {
+    /// Return the full key id as a string slice.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
     /// Return the first 8 hex digits of the key id
     pub fn prefix(&self) -> String {
         assert!(self.0.len() >= 8);
         self.0[0..8].to_string()
+    }
+}
+
+impl fmt::Display for KeyId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl AsRef<str> for KeyId {
+    fn as_ref(&self) -> &str {
+        &self.0
     }
 }
 
@@ -1542,6 +1559,18 @@ mod test {
         assert_eq!(parsed, KeyId::from_str(s).unwrap());
         let encoded = serde_json::to_value(&parsed).unwrap();
         assert_eq!(encoded, jsn);
+    }
+
+    #[test]
+    fn key_id_full_access() {
+        let s =
+            "4750eaf6878740780d6f97b12dbad079fb012bec88c78de2c380add56d3f51db";
+        let key_id = KeyId::from_str(s).unwrap();
+        assert_eq!(key_id.as_str(), s);
+        assert_eq!(key_id.as_ref(), s);
+        assert_eq!(format!("{}", key_id), s);
+        assert_eq!(key_id.to_string(), s);
+        assert_eq!(key_id.prefix(), &s[..8]);
     }
 
     #[test]

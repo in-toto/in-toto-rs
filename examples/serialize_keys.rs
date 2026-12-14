@@ -9,7 +9,7 @@ fn main() {
     let key = PrivateKey::new(KeyType::Ed25519).unwrap();
     let mut privkey =
         PrivateKey::from_pkcs8(&key, SignatureScheme::Ed25519).unwrap();
-    println!("Generated keypair {:?}", &privkey.public());
+    println!("Generated keypair {:?}", privkey.public());
 
     let mut target = OpenOptions::new()
         .mode(0o640)
@@ -23,5 +23,5 @@ fn main() {
     privkey =
         PrivateKey::from_pkcs8(&loaded_key, SignatureScheme::Ed25519).unwrap();
 
-    println!("loaded keypair: {:?}", &privkey.public())
+    println!("loaded keypair: {:?}", privkey.public())
 }

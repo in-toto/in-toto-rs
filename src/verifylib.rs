@@ -239,7 +239,7 @@ fn verify_sublayouts(
                         sublayout_link_dir_path.to_str().ok_or_else(|| {
                             Error::VerificationFailure(format!(
                                 "failed to convert dir {} in {}",
-                                &sub_link_dir, link_dir
+                                sub_link_dir, link_dir
                             ))
                         })?;
 

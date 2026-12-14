@@ -162,15 +162,15 @@ pub(crate) fn apply_rules_on_link(
     // materials of this link
     let material_paths: BTreeSet<VirtualTargetPath> = src_link
         .materials
-        .iter()
-        .filter_map(|(path, _)| canonicalize_path(path))
+        .keys()
+        .filter_map(canonicalize_path)
         .collect();
 
     // products of this link
     let product_paths: BTreeSet<VirtualTargetPath> = src_link
         .products
-        .iter()
-        .filter_map(|(path, _)| canonicalize_path(path))
+        .keys()
+        .filter_map(canonicalize_path)
         .collect();
 
     // prepare sets of artifacts for `create`, `delete` and `modify` rules.
